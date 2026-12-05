@@ -1,0 +1,13 @@
+{
+  "schema": "synth.project/v1",
+  "name": "wahlenbergia-capillaris",
+  "brief": "Wahlenbergia capillaris (G.Lodd.) G.Don (Tufted Bluebell) - SE Australian groundcover (flower, native) ontology, parametric multi-part CAD and Hypermedia (.hmc) production repository (WEB-WP-16G).",
+  "sources": [
+    "manifest.q42.yaml",
+    "ontology",
+    "source",
+    "dossier"
+  ],
+  "working": "previews",
+  "delivered": "dist"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "synth.jobs/v1",
+  "items": [
+    {
+      "id": "wahlenbergia-capillaris-taxon-n3",
+      "kind": "compile",
+      "source_path": "eco-intent/wahlenbergia-capillaris/ontology/taxon.n3",
+      "out_q42": "wahlenbergia-capillaris-16g-taxon.q42",
+      "ingest_to_graph": false
+    },
+    {
+      "id": "wahlenbergia-capillaris-manifest-yaml",
+      "kind": "compile",
+      "source_path": "eco-intent/wahlenbergia-capillaris/manifest.q42.yaml",
+      "out_q42": "wahlenbergia-capillaris-16g-index.q42",
+      "ingest_to_graph": false
+    }
+  ]
+}

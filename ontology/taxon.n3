@@ -1,0 +1,54 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix po: <http://purl.obolibrary.org/obo/PO_> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/wahlenbergia-capillaris>
+    a ecopunk:TaxonEmbodiment , dwc:Taxon ;
+    dwc:scientificName "Wahlenbergia capillaris (G.Lodd.) G.Don" ;
+    dwc:vernacularName "Tufted Bluebell" ;
+    dwc:family "Campanulaceae" ;
+    dwc:order "Asterales" ;
+    dwc:taxonConceptID <https://id.biodiversity.org.au/taxon/apni/51269908> ;
+    ecopunk:gbifUsageKey "5413680"^^xsd:integer ;
+    ecopunk:alaOccurrenceCount "15931"^^xsd:integer ;
+    ecopunk:domesticationStatus "wild_indigenous" ;
+    ecopunk:photosyntheticPathway "C3" ;
+    ecopunk:fireResponse "resprouter" ;
+    ecopunk:maxHeightM "0.38"^^xsd:double ;
+    ecopunk:rootDepthM "0.2"^^xsd:double ;
+    ecopunk:leafMassPerAreaGm2 "55.0"^^xsd:double ;
+    ecopunk:leafDryMatterContentMgG "230.0"^^xsd:double ;
+    ecopunk:leafNitrogenMgG "19.4"^^xsd:double ;
+    ecopunk:seedDryMassMg "0.08"^^xsd:double ;
+    prov:wasDerivedFrom <https://doi.org/10.1038/s41597-021-01006-6> , <https://id.biodiversity.org.au/taxon/apni/51269908> .
+
+<https://ecopunk.org/entity/taxa/wallabia-bicolor> ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/wahlenbergia-capillaris> .
+
+# Responsive Cross-Entity Environmental Rules (SLG-VM N3Logic)
+{
+    ?actor ecopunk:overlapsCanopyVolume ?inst .
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/wahlenbergia-capillaris> .
+} => {
+    ?inst ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/wahlenbergia-capillaris#morph_walkthrough_parting> ;
+          ecopunk:emitsTopic <https://ecopunk.org/topic/foliage_parted> .
+} .
+
+{
+    ?grazer ecopunk:canGrazeTaxon <https://ecopunk.org/entity/taxa/wahlenbergia-capillaris> ;
+            ecopunk:bitesInstance ?inst .
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/wahlenbergia-capillaris> .
+} => {
+    ?inst ecopunk:activatesMorph <https://ecopunk.org/entity/taxa/wahlenbergia-capillaris#morph_grazed_defoliation> ;
+          ecopunk:schedulesThermalTimeRegrowth true .
+} .
+
+{
+    ?inst ecopunk:taxon <https://ecopunk.org/entity/taxa/wahlenbergia-capillaris> ;
+          ecopunk:plantedOnSlopedTerrain ?cell .
+} => {
+    ?inst ecopunk:enforcesSubterraneanRootBoundaryIK <https://ecopunk.org/entity/taxa/wahlenbergia-capillaris#joint_root_tip> .
+} .

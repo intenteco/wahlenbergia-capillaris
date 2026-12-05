@@ -1,0 +1,47 @@
+{
+  "schema": "synth.semantic-bookmarks/v1",
+  "items": [
+    {
+      "id": "apc-wahlenbergia-capillaris",
+      "url": "https://id.biodiversity.org.au/taxon/apni/51269908",
+      "kind": "page",
+      "title": "APC/APNI taxon concept - Wahlenbergia capillaris"
+    },
+    {
+      "id": "gbif-wahlenbergia-capillaris",
+      "url": "https://www.gbif.org/species/5413680",
+      "kind": "page",
+      "title": "GBIF - Wahlenbergia capillaris (G.Lodd.) G.Don"
+    },
+    {
+      "id": "ala-wahlenbergia-capillaris",
+      "url": "https://bie.ala.org.au/search?q=Wahlenbergia+capillaris",
+      "kind": "page",
+      "title": "ALA species page search - Wahlenbergia capillaris"
+    },
+    {
+      "id": "vicflora-wahlenbergia-capillaris",
+      "url": "https://vicflora.rbg.vic.gov.au/flora/search?q=Wahlenbergia+capillaris",
+      "kind": "page",
+      "title": "VicFlora - Wahlenbergia capillaris"
+    },
+    {
+      "id": "plantnet-wahlenbergia-capillaris",
+      "url": "https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?page=nswfl&lvl=sp&name=Wahlenbergia+capillaris",
+      "kind": "page",
+      "title": "PlantNET (NSW Flora) - Wahlenbergia capillaris"
+    },
+    {
+      "id": "austraits-wahlenbergia-capillaris",
+      "url": "https://austraits.org/",
+      "kind": "page",
+      "title": "AusTraits plant trait database (height, leaf, seed traits)"
+    },
+    {
+      "id": "ala-occurrences-wahlenbergia-capillaris",
+      "url": "https://api.ala.org.au/occurrences/occurrences/search?q=taxon_name:%22Wahlenbergia%20capillaris%22&pageSize=0&facets=stateProvince",
+      "kind": "rest",
+      "title": "ALA occurrence facets by state"
+    }
+  ]
+}
