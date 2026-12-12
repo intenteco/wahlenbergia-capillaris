@@ -1,62 +1,69 @@
 import "vibe:0.1/math" as math;
 requires [capability("capability.invoke")];
 
-// Wahlenbergia capillaris (G.Lodd.) G.Don (Tufted Bluebell) — Sloped-Terrain Root IK, Walkthrough Parting, Grazing & Regrowth
+// wahlenbergia-capillaris runtime actuation (biosphere / flora)
+// Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+
 pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
     if x < lo { return lo; }
     if x > hi { return hi; }
     return x;
 }
 
-pure fn on_spawn(terrain_y_collar: f64, terrain_slope_x: f64, terrain_slope_z: f64, bedrock_depth_m: f64) {
-    let min_cover = 0.025;
-    let target_depth = 0.2;
-    let max_depth = clamp(bedrock_depth_m - 0.04, 0.08, target_depth * 1.25);
-    let mid_y = terrain_y_collar - clamp(target_depth * 0.48, min_cover, max_depth * 0.6);
-    let tip_y = terrain_y_collar - max_depth;
-    let east_y = (terrain_y_collar + terrain_slope_x * 0.076) - clamp(target_depth * 0.42, min_cover, max_depth * 0.75);
-    let west_y = (terrain_y_collar - terrain_slope_x * 0.076) - clamp(target_depth * 0.42, min_cover, max_depth * 0.75);
+pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
     return {
-        joint_root_collar_y: terrain_y_collar,
-        joint_root_mid_y: mid_y,
-        joint_root_tip_y: tip_y,
-        joint_lateral_root_e_y: east_y,
-        joint_lateral_root_w_y: west_y
+        entity_iri: "https://ecopunk.org/entity/taxa/wahlenbergia-capillaris",
+        domain: "biosphere",
+        grounded_datum_y_m: terrain_y,
+        mechanism_state: "rest_alert",
+        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
+        non_violent: true
     };
 }
 
-pure fn on_tick(wind_speed_ms: f64, time_s: f64, grazed_defoliation: f64, parting_impulse: f64, daily_gdd: f64, soil_moisture: f64) {
+pure fn on_tick(speed_ms: f64, time_s: f64, wind_ms: f64) {
     let two_pi = 6.283185307179586;
-    let w = clamp(wind_speed_ms / 12.0, 0.0, 1.0);
-    let f0 = 2.8;
-    let regrowth = clamp(daily_gdd * 0.0018 * soil_moisture, 0.0, 0.05);
-    let next_grazed = clamp(grazed_defoliation - regrowth, 0.0, 1.0);
-    let next_parting = clamp(parting_impulse * 0.86, 0.0, 1.0);
+    let breath = 0.5 + 0.5 * math.sin(two_pi * 0.35 * time_s);
+    let sway = 0.04 * clamp(wind_ms, 0.0, 18.0) * math.sin(two_pi * 0.25 * time_s);
+    let gait = clamp(speed_ms / 1.5, 0.0, 1.0);
     return {
-        primary_sway_rad: w * 0.28 * math.sin(two_pi * f0 * time_s),
-        tip_flutter_rad: w * 0.14 * math.sin(two_pi * (f0 * 2.9) * time_s + 0.5),
-        morph_grazed_defoliation: next_grazed,
-        morph_walkthrough_parting: next_parting
+        morph_respiratory_or_service: breath,
+        morph_wind_or_suspension: sway,
+        clip_weight_rest: 1.0 - gait,
+        clip_weight_active: gait
     };
 }
 
-pure fn on_trigger(event_kind: f64, intensity: f64, grazed_defoliation: f64) {
-    // event_kind: 1.0 = walkthrough_contact, 2.0 = herbivore_bite
-    if event_kind > 1.5 {
-        return { morph_grazed_defoliation: clamp(grazed_defoliation + intensity * 0.35, 0.0, 1.0), morph_walkthrough_parting: 0.25 };
-    }
-    return { morph_grazed_defoliation: grazed_defoliation, morph_walkthrough_parting: clamp(intensity, 0.0, 1.0) };
-}
-
-pure fn summarize_observation(foliar_biomass: f64, soil_moisture: f64, lifecycle_stage: f64) {
+pure fn on_trigger(trigger_id: f64, distance_m: f64) {
+    let proximity = if distance_m < 28.0 { 1.0 } else { 0.0 };
     return {
-        taxon_iri: "https://ecopunk.org/entity/taxa/wahlenbergia-capillaris",
-        domestication_status: "wild_indigenous",
-        foliar_biomass: foliar_biomass,
-        soil_moisture: soil_moisture,
-        lifecycle_stage: lifecycle_stage
+        trigger_id: trigger_id,
+        proximity_wake: proximity,
+        yield_or_open: proximity,
+        non_violent: true
     };
 }
 
-let sample_spawn = on_spawn(0.0, -0.12, 0.05, 0.85);
-let sample_tick = on_tick(5.5, 1.2, 0.25, 0.40, 14.0, 0.65);
+pure fn on_macro(macro_id: f64, season_01: f64) {
+    return {
+        macro_id: macro_id,
+        season_01: clamp(season_01, 0.0, 1.0),
+        phenology_or_epoch_blend: clamp(season_01, 0.0, 1.0)
+    };
+}
+
+pure fn summarize_observation(satiety_or_load_01: f64, visitors: f64) {
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/wahlenbergia-capillaris",
+        asset_class: "flora",
+        load_01: clamp(satiety_or_load_01, 0.0, 1.0),
+        visitor_count: visitors,
+        summary: "wahlenbergia-capillaris nominal; SKL2 rig, EONT triggers, and GTOP sockets addressable"
+    };
+}
+
+let sample_spawn = on_spawn(0.0, 2024.0);
+let sample_tick = on_tick(0.4, 1.2, 2.0);
+let sample_trigger = on_trigger(1.0, 12.0);
+let sample_macro = on_macro(1.0, 0.5);
+let sample_summary = summarize_observation(0.7, 1.0);
