@@ -75,3 +75,13 @@ multiscale_strata:
   L4_CellularBiological: "stomatal_guard_cells_and_mycorrhizal_cortex"
   L5_EcologicalGeomorphic: "resprouter_and_herbivore_grazing_guild"
   L6_QuantumPhysics: "prospect_psii_exciton_coherence_par_nir_transfer"
+odrl_policy:
+  policy_id: "PC-PAYDOWN-1.0"
+  attribution_required: true
+  free_for_natural_persons: true
+  perpetual_fees_prohibited: true
+  author_attribution: "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)"
+maturity_tier: "M0"
+provenance:
+  was_derived_from: "urn:sha256:87b0b88fa6120e31b8d02e54789170aec75bd419865d3761008e3ad7c3a9a436"
+  pre_upgrade_sha256: "87b0b88fa6120e31b8d02e54789170aec75bd419865d3761008e3ad7c3a9a436"
