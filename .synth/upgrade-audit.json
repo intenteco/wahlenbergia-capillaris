@@ -1,7 +1,7 @@
 {
   "slug": "wahlenbergia-capillaris",
   "root_kind": "eco-intent",
-  "local_path": "C:\\github\\eco-intent\\wahlenbergia-capillaris",
+  "local_path": "<workspace>\eco-intent\\wahlenbergia-capillaris",
   "target_github_repo": "https://github.com/intenteco/wahlenbergia-capillaris",
   "family_id": "flora_groundcover_herb",
   "batch_wave": "Wave 1 — IntentEco Groundcover & Catalog Taxa Completion",

@@ -16,6 +16,6 @@
   },
   "notes": "Rows not yet enumerated. Morphology values in species-registry.json are estimates pending flora-treatment verification; no human review recorded.",
   "enforcement_mode": "advisory",
-  "human_review_status": "unreviewed_publish_as_is",
+  "human_review_status": "PENDING_HUMAN_REVIEW",
   "promoted_by_did": null
 }

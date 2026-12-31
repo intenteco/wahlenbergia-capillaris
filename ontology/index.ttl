@@ -6,7 +6,7 @@
 @prefix member: <urn:qualia:member:wahlenbergia-capillaris:> .
 
 qualia:wahlenbergia_capillaris a dcat:Dataset ;
-    owl:sameAs <did:q42:taxon:wahlenbergia_capillaris> , <did:q42:taxon:wahlenbergia-capillaris> ;
+    qualia:hasQualifiedIdentifier <did:q42:taxon:wahlenbergia_capillaris> , <did:q42:taxon:wahlenbergia-capillaris> ;
     dct:title "Wahlenbergia capillaris (G.Lodd.) G.Don (Tufted Bluebell) Hypermedia Dataset"@en ;
     dct:publisher <https://github.com/intenteco> ;
     dct:license <https://spdx.org/licenses/CC-BY-4.0.html> ;

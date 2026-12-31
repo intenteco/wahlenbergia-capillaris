@@ -1,8 +1,8 @@
-@prefix qualia: <https://qualiadb.org/ontology/> .
-@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix qualia: <https://ns.civics.au/qualiadb/ontology/> .
+@prefix ecopunk: <https://ns.civics.au/ecopunk/ontology/biosphere#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://ecopunk.org/entity/taxa/wahlenbergia-capillaris>
+<https://ns.civics.au/ecopunk/entity/taxa/wahlenbergia-capillaris>
     a ecopunk:TaxonEmbodiment ;
     dct:title "Wahlenbergia capillaris (G.Lodd.) G.Don (Tufted Bluebell)" ;
     dct:creator "Timothy Charles Holborn" ;

@@ -16,7 +16,7 @@
 @prefix organ: <urn:qualia:taxon:wahlenbergia_capillaris:organ:> .
 
 qualia:wahlenbergia_capillaris a dwc:Taxon ;
-    owl:sameAs <did:q42:taxon:wahlenbergia_capillaris> , <did:q42:taxon:wahlenbergia-capillaris> ;
+    qualia:hasQualifiedIdentifier <did:q42:taxon:wahlenbergia_capillaris> , <did:q42:taxon:wahlenbergia-capillaris> ;
     rdfs:label "Tufted Bluebell"@en , "Wahlenbergia capillaris (G.Lodd.) G.Don"@la ;
     dwc:kingdom "Plantae" ;
     dwc:scientificName "Wahlenbergia capillaris (G.Lodd.) G.Don" ;
@@ -31,7 +31,7 @@ qualia:wahlenbergia_capillaris a dwc:Taxon ;
     q42:morphologyStatus "registry-estimate-unverified" ;
     dwc:taxonConceptID <https://id.biodiversity.org.au/taxon/apni/51269908> ;
     q42:alaMatch "Wahlenbergia capillaris [species/exactMatch/None]" ;
-    owl:sameAs <https://www.gbif.org/species/5413680> ;
+    qualia:hasQualifiedIdentifier <https://www.gbif.org/species/5413680> ;
     q42:alaOccurrenceRecords "15931"^^xsd:integer ;
     q42:alaOccurrenceRecordsIn [ q42:stateProvince "New South Wales" ; q42:count "11761"^^xsd:integer ] ;
     q42:alaOccurrenceRecordsIn [ q42:stateProvince "Victoria" ; q42:count "1571"^^xsd:integer ] ;

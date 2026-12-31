@@ -58,7 +58,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 135968,
-    "path": "\\\\?\\C:\\github\\synth\\target-prod\\runs\\wahlenbergia-capillaris-16g-20261120-230300-265-80d9ef\\wahlenbergia-capillaris.10d",
+    "path": "\\/?/<workspace>/synth\\target-prod\\runs/wahlenbergia-capillaris-16g-20261120-230300-265-80d9ef/wahlenbergia-capillaris.10d",
     "sha256": "bca029e73b315f8d16809f8c0f1e7731a06e27d774700bd654f2445c233e580d"
   },
   "textures": {
