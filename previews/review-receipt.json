@@ -61,13 +61,13 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 530752,
-    "path": "\\\\?\\C:\\github\\eco-intent\\wahlenbergia-capillaris\\dist\\wahlenbergia-capillaris-pbr.10d",
+    "path": "wahlenbergia-capillaris/dist/wahlenbergia-capillaris-pbr.10d",
     "sha256": "fce07267c66c3cd88ed16819fd86f1a866762d62d849483dcbdcc55135868d3f"
   },
   "textures": {
     "asset_key": "outputs/wahlenbergia-capillaris-pbr.10d",
     "auto_discovered": true,
-    "hmc_path": "\\\\?\\C:\\github\\eco-intent\\wahlenbergia-capillaris\\dist\\wahlenbergia-capillaris.hmc",
+    "hmc_path": "wahlenbergia-capillaris/dist/wahlenbergia-capillaris.hmc",
     "hmc_sha256": "985eac71cbe8d90d9800311f5bda178d93a45dc239977995dba08f21714c8a9e",
     "requested": 0,
     "resident": 0
